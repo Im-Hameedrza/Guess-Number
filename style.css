@@ -1,0 +1,165 @@
+/* =========================
+   Guess Game Minimal UI
+   styles.css
+========================= */
+
+/* Reset & base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color: #e8f0ff;
+  background:
+    radial-gradient(1000px 600px at 20% -10%, rgba(79,140,255,.18), transparent 40%),
+    radial-gradient(1000px 600px at 120% 120%, rgba(34,211,238,.12), transparent 50%),
+    #0b1220;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* Panels (هر دو بخش یک استایل مشترک دارند) */
+#first-part, #second-part {
+  width: min(560px, 92vw);
+  background: rgba(17, 27, 46, 0.8);
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.35);
+  animation: fadeIn .25s ease-out both;
+}
+
+/* تیتر و متن */
+#first-part span, #second-part > span:first-of-type {
+  display: inline-block;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  color: #cfe1ff;
+  margin-bottom: 12px;
+}
+
+/* دکمه‌ها */
+button {
+  --btn-bg: #4f8cff;
+  --btn-bg-hover: #629bff;
+  --btn-text: #06122a;
+  appearance: none;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  cursor: pointer;
+  background: linear-gradient(180deg, var(--btn-bg), #3b7cff);
+  color: var(--btn-text);
+  box-shadow: 0 10px 20px rgba(79,140,255,.25), inset 0 1px 0 rgba(255,255,255,.25);
+  transition: transform .06s ease, box-shadow .2s ease, filter .2s ease, background .2s ease;
+}
+button:hover { filter: brightness(1.02); }
+button:active { transform: translateY(1px); box-shadow: 0 6px 16px rgba(79,140,255,.2); }
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  filter: grayscale(.3);
+}
+
+/* استایل مخصوص دکمه شروع */
+#start-btn {
+  font-size: 16px;
+  margin-top: 8px;
+  min-width: 160px;
+}
+
+/* فرم عدد + سابمیت */
+#second-part {
+  display: none; /* هم‌راستا با inline شما؛ اگر inline را بردارید، این نمایش پیش‌فرض می‌شود */
+}
+
+#input-number {
+  width: 180px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: #0f1a2b;
+  color: #e8f0ff;
+  font-size: 16px;
+  outline: none;
+  transition: border .2s ease, box-shadow .2s ease, transform .06s ease;
+  margin-right: 8px;
+}
+#input-number:focus {
+  border-color: #4f8cff;
+  box-shadow: 0 0 0 4px rgba(79,140,255,.18);
+}
+#input-number:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+/* حذف فلش‌های input number (Chrome/Edge/Safari) */
+#input-number::-webkit-outer-spin-button,
+#input-number::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+/* Firefox */
+#input-number[type=number] { -moz-appearance: textfield; }
+
+/* دکمه Submit */
+#submit-btn { margin-top: 8px; min-width: 120px; }
+
+/* نمایش نتیجه */
+#show-result {
+  display: inline-block;
+  min-height: 24px;
+  margin-left: 6px;
+  font-weight: 600;
+  color: #b9cffd;
+  text-shadow: 0 1px 0 rgba(0,0,0,.3);
+}
+
+/* بخش شمارش تلاش‌ها */
+#div-Tries {
+  margin-top: 16px;
+  padding: 12px;
+  background: rgba(9,18,38,.6);
+  border: 1px dashed rgba(255,255,255,.08);
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#div-Tries > span:first-child {
+  color: #9fb3d1;
+  font-weight: 600;
+}
+
+#show-tries {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 10px;
+  background: #1a2b4a;
+  color: #e6f0ff;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+  font-weight: 700;
+}
+
+/* فاصله‌ها */
+#second-part > br { display: block; margin: 8px 0; }
+
+/* انیمیشن ساده */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ریسپانسیو کوچک */
+@media (max-width: 420px) {
+  #input-number { width: 100%; margin: 0 0 10px 0; }
+  #submit-btn { width: 100%; }
+}
